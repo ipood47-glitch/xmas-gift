@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>필연쌤 크리스마스 선물</title>
+<meta name="claude:search" content="A festive mobile Christmas gift page addressed to a teacher. The visitor taps a wrapped present to open it, confetti bursts, and a gift voucher card reveals photos of a jewelry box followed by a short handwritten holiday message. Night-green and red palette with falling snow and string lights, like a digital Christmas card or e-gift reveal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0E2A1E;--deep:#08170F;--red:#D4243A;--gold:#F6C64A;--cream:#FFF8EC;--ink:#1D2A22;--snow:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;background:var(--night);color:var(--cream);font:16px/1.6 'Gowun Dodum',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Jua',sans-serif;font-weight:400;margin:0;line-height:1.1}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:84px 20px 48px;text-align:center;background:radial-gradient(120% 70% at 50% 0%,#1C4A33 0%,var(--night) 55%,var(--deep) 100%);overflow:hidden}
+.lights{position:absolute;left:0;right:0;top:0;height:70px}
+.lights i{position:absolute;top:28px;width:14px;height:18px;border-radius:50% 50% 45% 45%;animation:tw 1.6s ease-in-out infinite}
+.lights i::before{content:"";position:absolute;left:4px;top:-6px;width:6px;height:6px;background:#2D3B33;border-radius:2px}
+@keyframes tw{0%,100%{opacity:1;filter:drop-shadow(0 0 8px currentColor)}50%{opacity:.45;filter:none}}
+.eyebrow{font-family:'Jua';color:var(--gold);font-size:20px;letter-spacing:.12em}
+.hero h1{font-size:clamp(36px,11vw,56px);color:var(--cream);text-shadow:0 4px 0 var(--red),0 10px 30px #0008}
+.to{font-family:'Nanum Pen Script';font-size:38px;color:var(--gold);line-height:1}
+.giftwrap{position:relative;width:min(240px,62vw);aspect-ratio:1;margin-top:6px;border:0;background:none;padding:0;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.giftwrap svg{width:100%;height:100%;overflow:visible}
+.giftwrap .lid{transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .7s}
+.opened .giftwrap{animation:none}
+.opened .giftwrap .lid{transform:translate(40px,-120px) rotate(28deg);opacity:0}
+.cta{min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--red);color:#fff;font-family:'Jua';font-size:20px;box-shadow:0 6px 0 #8E1424,0 12px 30px #0006;transition:transform .15s}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #8E1424}
+.hint{font-size:14px;color:#CFE3D6}
+</style>
+<section class="hero" id="top">
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <p class="eyebrow">MERRY CHRISTMAS</p>
+  <h1>선물이 도착했어요</h1>
+  <p class="to">To. 필연쌤</p>
+  <button class="giftwrap" id="gift" aria-label="선물 상자 열기">
+    <svg viewBox="0 0 240 240" aria-hidden="true">
+      <ellipse cx="120" cy="226" rx="92" ry="10" fill="#0006"/>
+      <rect x="34" y="104" width="172" height="118" rx="12" fill="#D4243A"/>
+      <rect x="108" y="104" width="24" height="118" fill="#F6C64A"/>
+      <g fill="#ffffff22"><circle cx="64" cy="140" r="6"/><circle cx="176" cy="132" r="5"/><circle cx="76" cy="196" r="5"/><circle cx="168" cy="190" r="6"/></g>
+      <g class="lid">
+        <rect x="22" y="78" width="196" height="34" rx="10" fill="#E8364C"/>
+        <rect x="108" y="78" width="24" height="34" fill="#F6C64A"/>
+        <path d="M120 80 C90 40 56 52 70 72 C78 84 104 82 120 80Z" fill="#F6C64A"/>
+        <path d="M120 80 C150 40 184 52 170 72 C162 84 136 82 120 80Z" fill="#F6C64A"/>
+        <circle cx="120" cy="80" r="10" fill="#E0A92E"/>
+      </g>
+    </svg>
+  </button>
+  <button class="cta" id="open">선물 열어보기</button>
+  <p class="hint">상자를 톡 눌러도 열려요</p>
+</section>
+
+<style>
+.reveal{display:none;padding:56px 18px 40px;background:linear-gradient(var(--deep),var(--night) 30%)}
+.opened .reveal{display:block;animation:up .8s ease both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.ticket{max-width:440px;margin:0 auto;background:var(--cream);color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 20px 50px #0008;position:relative}
+.ticket .top{padding:26px 22px 22px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.tag{padding:5px 14px;border-radius:999px;background:#1F6B3A;color:#fff;font-family:'Jua';font-size:15px}
+.ticket h2{font-size:40px;color:var(--red)}
+.ticket .name{font-family:'Jua';font-size:22px;color:#1F6B3A}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 22px 8px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots figure{flex:0 0 86%;scroll-snap-align:center;margin:0;border-radius:20px;overflow:hidden;border:4px solid #fff;box-shadow:0 6px 16px #0002;background:#fff}
+.shots img{width:100%;aspect-ratio:1;object-fit:cover}
+.dots{display:flex;justify-content:center;gap:8px;padding:6px 0 18px}
+.dots button{width:44px;height:28px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:#C9D6CD;transition:background .2s,width .2s}
+.dots button[aria-current=true]::after{background:var(--red);width:22px;border-radius:6px}
+.desc{padding:8px 24px 24px;font-size:16px;color:#3E5A47;text-align:center}
+.perf{position:relative;border-top:3px dashed #E4D9C6;margin:0 20px}
+.perf::before,.perf::after{content:"";position:absolute;top:-16px;width:30px;height:30px;border-radius:50%;background:var(--night)}
+.perf::before{left:-36px}.perf::after{right:-36px}
+.stub{padding:20px 22px 24px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:14px;color:#3E5A47}
+.stub span{padding:6px 12px;border-radius:999px;background:#EEF4EF}
+</style>
+<section class="reveal" id="reveal" aria-live="polite">
+  <article class="ticket">
+    <div class="top">
+      <span class="tag">GIFT VOUCHER</span>
+      <h2>선물 교환권</h2>
+    </div>
+    <div class="shots" id="shots">
+      <figure><img src="box1.jpg" alt="원목 선반 위에 놓인 토일 패턴 원형 주얼리 박스"></figure>
+      <figure><img src="box2.jpg" alt="흰 배경의 토일 패턴 원형 주얼리 박스, 가죽 스트랩 잠금"></figure>
+      <figure><img src="box3.jpg" alt="뚜껑을 연 주얼리 박스, 칸막이가 있는 안쪽 트레이"></figure>
+      <figure><img src="box4.jpg" alt="시계와 헤어핀, 반지가 담긴 주얼리 박스와 꺼낸 트레이"></figure>
+    </div>
+    <div class="dots" id="dots"></div>
+  </article>
+</section>
+
+<style>
+.letter{display:none;padding:20px 18px 56px;background:var(--night)}
+.opened .letter{display:block;animation:up .8s .25s ease both}
+.paper{max-width:440px;margin:0 auto;padding:30px 26px 32px;border-radius:20px;background:#FFFDF6 repeating-linear-gradient(transparent 0 37px,#E9E1D2 37px 38px);background-position:0 14px;color:#2B2B2B;box-shadow:0 14px 40px #0007;position:relative}
+.paper .holly{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:86px}
+.paper p{margin:0;font-family:'Gowun Dodum',sans-serif;font-size:17px;line-height:38px;color:#2B2B2B}
+.paper .sign{text-align:right;color:#1F6B3A;margin-top:8px}
+</style>
+<section class="letter" id="letter">
+  <div class="paper">
+    <svg class="holly" viewBox="0 0 86 34" aria-hidden="true"><path d="M43 17 C30 2 14 4 6 10 C14 12 18 18 16 26 C26 20 36 22 43 17Z" fill="#1F6B3A"/><path d="M43 17 C56 2 72 4 80 10 C72 12 68 18 70 26 C60 20 50 22 43 17Z" fill="#1F6B3A"/><circle cx="38" cy="20" r="6" fill="#D4243A"/><circle cx="48" cy="20" r="6" fill="#D4243A"/><circle cx="43" cy="12" r="6" fill="#D4243A"/></svg>
+    <p>필연쌤, 메리 크리스마스!</p>
+    <p>소중한 것들을 예쁘게 담아두시라고</p>
+    <p>작은 선물을 준비했어요.</p>
+    <p>따뜻하고 행복한 연말 보내세요.</p>
+  </div>
+</section>
+
+<style>
+footer{padding:36px 20px 48px;text-align:center;background:var(--deep);color:#CFE3D6;font-size:14px}
+footer h3{font-size:26px;color:var(--gold);margin-bottom:6px}
+.again{margin-top:16px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid #CFE3D6;background:none;color:#CFE3D6}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+</style>
+<footer>
+  <h3>Merry Christmas &amp; Happy New Year</h3>
+  <p>반짝반짝 빛나는 연말 되세요</p>
+  <button class="again" id="again">선물 상자 다시 보기</button>
+</footer>
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+{
+const cols=['#D4243A','#F6C64A','#3FA466','#FFFFFF','#FF7A8A'];
+const L=document.getElementById('lights');
+L.innerHTML=Array.from({length:12},(_,i)=>{const c=cols[i%4];return `<i style="left:${4+i*8.2}%;background:${c};color:${c};animation-delay:${(i%3)*.4}s"></i>`}).join('');
+const wire=`<svg viewBox="0 0 100 20" preserveAspectRatio="none" style="position:absolute;left:0;top:10px;width:100%;height:30px"><path d="M0 4 Q8 20 16 6 T33 6 T50 6 T66 6 T83 6 T100 4" stroke="#2D3B33" stroke-width=".8" fill="none"/></svg>`;
+L.insertAdjacentHTML('afterbegin',wire);
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');let W,H,flakes=[];
+function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}
+size();addEventListener('resize',size);
+for(let i=0;i<70;i++)flakes.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,s:.0006+Math.random()*.0012,d:Math.random()*6});
+function tick(t){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';
+ for(const f of flakes){f.y+=f.s;if(f.y>1.02){f.y=-.02;f.x=Math.random()}
+  const x=(f.x+Math.sin(t/1600+f.d)*.015)*W;cx.beginPath();cx.arc(x,f.y*H,f.r*devicePixelRatio,0,7);cx.fill()}
+ if(!reduce)requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+function burst(){if(reduce)return;const C=document.getElementById('confetti');
+ C.innerHTML=Array.from({length:90},()=>{const c=cols[Math.floor(Math.random()*cols.length)];const d=1.8+Math.random()*1.8;
+  return `<i style="left:${Math.random()*100}%;background:${c};--dx:${(Math.random()*160-80).toFixed(0)}px;--r:${(Math.random()*900).toFixed(0)}deg;animation-duration:${d.toFixed(2)}s;animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`}).join('');
+ setTimeout(()=>C.innerHTML='',4200)}
+
+function open(){if(document.body.classList.contains('opened'))return;document.body.classList.add('opened');burst();
+ document.getElementById('open').textContent='선물 확인하기 ↓';
+ setTimeout(()=>document.getElementById('reveal').scrollIntoView({behavior:reduce?'auto':'smooth'}),700)}
+document.getElementById('gift').addEventListener('click',open);
+document.getElementById('open').addEventListener('click',()=>{if(document.body.classList.contains('opened'))document.getElementById('reveal').scrollIntoView({behavior:'smooth'});else open()});
+document.getElementById('again').addEventListener('click',()=>{document.body.classList.remove('opened');document.getElementById('open').textContent='선물 열어보기';document.getElementById('top').scrollIntoView({behavior:'smooth'})});
+
+const S=document.getElementById('shots'),D=document.getElementById('dots'),figs=[...S.children];
+D.innerHTML=figs.map((_,i)=>`<button aria-label="사진 ${i+1}" ${i?'':'aria-current="true"'}></button>`).join('');
+const btns=[...D.children];
+btns.forEach((b,i)=>b.addEventListener('click',()=>figs[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})));
+S.addEventListener('scroll',()=>{const i=Math.round(S.scrollLeft/(figs[0].offsetWidth+12));btns.forEach((b,j)=>b.setAttribute('aria-current',j===i))},{passive:true});
+}
+</script>
+</body>
+</html>
